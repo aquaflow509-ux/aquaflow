@@ -6,12 +6,14 @@ import { title, today } from '@/lib/format';
 import { reports } from '@/lib/reports';
 import { useSession } from '@/components/Auth';
 import DataTable from '@/components/DataTable';
+import { BarChart3, Boxes, Factory, Printer, Truck, WalletCards } from 'lucide-react';
 
 export default function Reports() {
   const { can, company } = useSession();
   const list = reports.filter(r => can(r[2]));
   const [period, setPeriod] = useState<'Daily' | 'Monthly' | 'Yearly'>('Monthly');
   const [name, setName] = useState(list[0]?.[0] || '');
+  const [category, setCategory] = useState('Operations');
   const [from, setFrom] = useState(today().slice(0, 4) + '-01-01');
   const [to, setTo] = useState(today());
   const [rows, setRows] = useState<any[]>([]);
@@ -44,6 +46,32 @@ export default function Reports() {
     ['Deliveries & Fleet', ['deliveries', 'driver_performance', 'vehicle_expenses', 'delivery_cost_vs_revenue']],
     ['Finance & People', ['payroll', 'expenses', 'profit_and_loss', 'cash_flow', 'balance_sheet', 'growth']],
   ];
+  const categoryIcons: Record<string, typeof Factory> = {
+    Operations: Factory,
+    'Inventory & Sales': Boxes,
+    'Deliveries & Fleet': Truck,
+    'Finance & People': WalletCards,
+  };
+  const visibleCategories = categories.map(([label, ids]) => [label, list.filter(r => ids.includes(r[0]))] as [string, typeof list]).filter(([, items]) => items.length);
+  const categoryReports = visibleCategories.find(([label]) => label === category)?.[1] || [];
+  const listKey = list.map(report => report[0]).join('|');
+
+  useEffect(() => {
+    if (!visibleCategories.some(([label]) => label === category) && visibleCategories[0]) {
+      const [label, reportsInCategory] = visibleCategories[0];
+      setCategory(label);
+      if (reportsInCategory[0]) setName(reportsInCategory[0][0]);
+    }
+  }, [listKey]);
+
+  function chooseCategory(label: string) {
+    setCategory(label);
+    const first = visibleCategories.find(([name]) => name === label)?.[1][0];
+    if (first) {
+      setRows([]);
+      setName(first[0]);
+    }
+  }
 
   async function excel() {
     const { Workbook } = await import('exceljs');
@@ -64,26 +92,45 @@ export default function Reports() {
         <h1 className="mt-1 text-2xl font-bold">Daily, monthly and yearly reports</h1>
         <p className="mt-1 text-sm text-sky-100">Choose a report period and print or export a clean record.</p>
       </div>
-      <div className="mt-3 flex gap-2">
-        {(['Daily', 'Monthly', 'Yearly'] as const).map(p => <button key={p} type="button"
-          className={period === p ? 'btn' : 'btn-light'} onClick={() => setReportPeriod(p)}>{p}</button>)}
+      <div className="mt-4 overflow-x-auto rounded-2xl border border-sky-100 bg-white p-2 shadow-sm">
+        <div className="flex min-w-max gap-2">
+          {visibleCategories.map(([label]) => {
+            const Icon = categoryIcons[label];
+            return <button key={label} type="button" onClick={() => chooseCategory(label)}
+              className={`flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition ${category === label ? 'bg-gradient-to-r from-sky-600 to-teal-600 text-white shadow-md' : 'text-slate-600 hover:bg-sky-50 hover:text-sky-700'}`}>
+              <Icon size={18} />{label}
+            </button>;
+          })}
+        </div>
       </div>
-      <div className="mt-3 grid gap-3 rounded-2xl border border-sky-100 bg-white p-4 shadow-sm md:grid-cols-[minmax(220px,1fr)_repeat(2,minmax(140px,auto))_auto_auto] md:items-end">
-        <label className="text-xs font-semibold text-slate-500">Report
-          <select className="input mt-1" value={name} onChange={e => { setRows([]); setName(e.target.value); }}>
-            {categories.map(([category, ids]) => <optgroup key={category} label={category}>
-              {list.filter(r => ids.includes(r[0])).map(r => <option key={r[0]} value={r[0]}>{r[1]}</option>)}
-            </optgroup>)}
-          </select>
-        </label>
-        <label className="text-xs font-semibold text-slate-500">From
-          <input type="date" className="input mt-1" value={from} onChange={e => setFrom(e.target.value)} />
-        </label>
-        <label className="text-xs font-semibold text-slate-500">To
-          <input type="date" className="input mt-1" value={to} onChange={e => setTo(e.target.value)} />
-        </label>
-        <button className="btn-light" onClick={excel} disabled={!rows.length}>Excel</button>
-        <button className="btn" onClick={() => window.print()} disabled={!rows.length}>Print / PDF</button>
+      <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+        {categoryReports.map(report => {
+          const active = name === report[0];
+          return <button key={report[0]} type="button" onClick={() => { setRows([]); setName(report[0]); }}
+            className={`group flex min-h-24 items-start gap-3 rounded-2xl border p-4 text-left transition ${active ? 'border-sky-400 bg-gradient-to-br from-sky-50 to-teal-50 shadow-md ring-2 ring-sky-100' : 'border-sky-100 bg-white hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md'}`}>
+            <span className={`rounded-xl p-2 ${active ? 'bg-sky-600 text-white' : 'bg-sky-100 text-sky-700'}`}><BarChart3 size={19} /></span>
+            <span><span className="block font-bold text-brand-900">{report[1]}</span><span className="mt-1 block text-xs text-slate-500">View records and summary</span></span>
+          </button>;
+        })}
+      </div>
+      <div className="mt-3 rounded-2xl border border-sky-100 bg-white p-4 shadow-sm">
+        <div className="grid gap-3 md:grid-cols-[auto_1fr_1fr_auto_auto] md:items-end">
+          <div>
+            <p className="mb-1 text-xs font-semibold text-slate-500">Period</p>
+            <div className="flex gap-1">
+              {(['Daily', 'Monthly', 'Yearly'] as const).map(p => <button key={p} type="button"
+                className={period === p ? 'btn px-3' : 'btn-light'} onClick={() => setReportPeriod(p)}>{p}</button>)}
+            </div>
+          </div>
+          <label className="text-xs font-semibold text-slate-500">From
+            <input type="date" className="input mt-1" value={from} onChange={e => setFrom(e.target.value)} />
+          </label>
+          <label className="text-xs font-semibold text-slate-500">To
+            <input type="date" className="input mt-1" value={to} onChange={e => setTo(e.target.value)} />
+          </label>
+          <button className="btn-light" onClick={excel} disabled={!rows.length}>Excel</button>
+          <button className="btn" onClick={() => window.print()} disabled={!rows.length}><Printer size={16} />Print / PDF</button>
+        </div>
       </div>
     </div>
     <div className="hidden border-b-2 border-slate-900 pb-3 print:block">

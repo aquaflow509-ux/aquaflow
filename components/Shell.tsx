@@ -7,7 +7,6 @@ import { useSession } from './Auth';
 import { modules } from '@/lib/modules';
 import { db } from '@/lib/supabase';
 import { Wave } from './Drop';
-import PwaActions from './PwaActions';
 import Brand from './Brand';
 
 const icons: Record<string, any> = { Factory, Package, Boxes, Receipt, Users, Truck, Car, Wallet, Landmark, IdCard, ShieldCheck };
@@ -41,7 +40,6 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       <header className="no-print flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
         <button className="lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu /></button>
         <span className="ml-auto mr-3 text-sm">{profile.full_name} · <span className="text-slate-500">{profile.roles?.name}</span></span>
-        <PwaActions compact />
         <button className="btn-light" onClick={() => db.auth.signOut()}><LogOut size={16} /> Sign out</button>
       </header>
       <main className="mx-auto max-w-7xl space-y-4 p-4">{children}</main>

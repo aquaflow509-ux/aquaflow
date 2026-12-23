@@ -1,7 +1,7 @@
 .sea { position: relative; min-height: 100vh; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-evenly; gap: 16px; padding: 24px 16px 90px;
   background: linear-gradient(#0b2a4a 0%, #1d5f8a 38%, #7cc6dd 57%, #0e7fa8 57.3%, #065a80 75%, #032f4d 100%); }
 .cloud { position: absolute; top: -60px; width: 55%; height: 150px; border-radius: 50%; background: #c9dbe8; opacity: .35; filter: blur(22px); }
-.rain { position: absolute; top: 0; bottom: 30%; left: 0; width: 55%; pointer-events: none; }
+.rain { position: absolute; inset: 0; width: 100%; pointer-events: none; }
 .rain i { position: absolute; top: -10%; width: 2px; height: 26px; border-radius: 2px; background: linear-gradient(transparent, #dff6ff); animation: fall linear infinite; }
 .ripple { position: absolute; width: 46px; height: 12px; border: 2px solid #cdefff; border-radius: 50%; opacity: 0; animation: ripple 2.4s ease-out infinite; }
 .tide { position: absolute; left: 0; width: 200%; height: 110px; animation: tide linear infinite; }
@@ -22,9 +22,6 @@
 .reset-password { border: 0; background: transparent; color: #0369a1; font-size: 13px; font-weight: 700; cursor: pointer; }
 .reset-password:disabled { opacity: .6; }
 .reset-message { margin: 0; font-size: 12px; color: #166534; }
-.login-actions { position: absolute; z-index: 3; right: 16px; bottom: 16px; }
-.water-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #a5f3fc; border-radius: 999px; background: #ecfeffcc; padding: 10px 14px; color: #075985; font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px #082f4960; backdrop-filter: blur(8px); }
-.water-action:disabled { opacity: .55; }
 @keyframes fall { to { transform: translateY(80vh); } }
 @keyframes tide { to { transform: translateX(-50%); } }
 @keyframes ripple { 0% { transform: scale(.2); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }

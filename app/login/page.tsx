@@ -2,8 +2,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { db } from '@/lib/supabase';
-import Drop from '@/components/Drop';
-import PwaActions from '@/components/PwaActions';
 import Brand, { NexusBrand } from '@/components/Brand';
 import './login.css';
 
@@ -59,6 +57,5 @@ export default function Login() {
         {resetSent && <p className="reset-message">Check your email for a password reset link.</p>}
       </form>
     </div>
-    <div className="login-actions"><PwaActions /></div>
   </div>;
 }

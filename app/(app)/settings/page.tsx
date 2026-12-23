@@ -4,6 +4,7 @@ import { db } from '@/lib/supabase';
 import { useSession } from '@/components/Auth';
 import FormModal from '@/components/FormModal';
 import type { Field } from '@/lib/types';
+import PwaActions from '@/components/PwaActions';
 
 const fields: Field[] = [
   { name: 'name', label: 'Company name', required: true }, { name: 'logo', label: 'New logo', type: 'file', bucket: 'logos' },
@@ -22,6 +23,11 @@ export default function SettingsPage() {
     <h1 className="text-2xl font-bold text-brand-900">Company settings</h1>
     <div className="card space-y-1 text-sm">{fields.filter(f => f.type !== 'file').map(f => <p key={f.name}><span className="text-slate-500">{f.label}: </span>{String(company[f.name] ?? '—')}</p>)}
       <button className="btn" onClick={() => setOpen(true)}>Edit</button></div>
+    <section className="card">
+      <h2 className="font-semibold text-brand-900">App on this device</h2>
+      <p className="mt-1 mb-3 text-sm text-slate-500">Install AquaFlow for quick access or reset this device's local app state.</p>
+      <PwaActions />
+    </section>
     {open && <FormModal heading="Edit company" fields={fields} companyId={company.id} defaults={{ ...company, phones: company.phones?.join(', ') }} onClose={() => setOpen(false)}
       onSubmit={async ({ logo, phones, ...v }) => {
         const { error } = await db.from('companies').update({ ...v, ...(logo ? { logo_url: logo } : {}), phones: (phones || '').split(',').map((s: string) => s.trim()).filter(Boolean) }).eq('id', company.id);
