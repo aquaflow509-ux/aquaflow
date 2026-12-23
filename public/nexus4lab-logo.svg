@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 611 200" role="img" aria-labelledby="title">
+  <title id="title">Nexus4 Lab</title>
+  <defs>
+    <linearGradient id="blue" x1="25" y1="31" x2="165" y2="163" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#20d4ff"/>
+      <stop offset=".48" stop-color="#087bff"/>
+      <stop offset="1" stop-color="#0527a7"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="25" y1="168" x2="167" y2="36" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0829b9"/>
+      <stop offset=".4" stop-color="#20d4ff"/>
+      <stop offset=".75" stop-color="#087bff"/>
+      <stop offset="1" stop-color="#0527a7"/>
+    </linearGradient>
+    <linearGradient id="navy" x1="42" y1="57" x2="115" y2="141" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#123b95"/>
+      <stop offset="1" stop-color="#071328"/>
+    </linearGradient>
+    <linearGradient id="wordmark-blue" x1="529" y1="56" x2="580" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#20d4ff"/>
+      <stop offset=".55" stop-color="#087bff"/>
+      <stop offset="1" stop-color="#0527a7"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="350" y1="149" x2="585" y2="149" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#159cf7"/>
+      <stop offset="1" stop-color="#d8e6f3"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M37 139C11 159 14 170 29 170c28 0 69-22 102-53 34-32 48-62 35-75-13-14-49-7-84 8-8 3-16 7-24 11 31-23 71-39 99-37 23 2 34 15 28 37-8 32-35 63-65 86-34 25-71 40-94 36-25-5-21-26 11-44Z" fill="url(#orbit)"/>
+    <path d="M42 67c0-10 10-15 19-8l59 52-15 17-42-37v47l-21 10V67Z" fill="url(#navy)"/>
+    <path d="m88 80 28-28h20l-34 40-14-12Z" fill="#071328"/>
+    <path d="m143 73-37 46h30v26l15-8v-18h12l8-11h-20V73h-8Zm-7 23v12h-10l10-12Z" fill="url(#blue)" fill-rule="evenodd"/>
+    <rect x="175" y="4" width="8" height="8" rx="1" fill="#20d4ff"/>
+    <rect x="187" y="4" width="8" height="8" rx="1" fill="#087bff"/>
+    <rect x="175" y="16" width="8" height="8" rx="1" fill="#1254db"/>
+    <rect x="187" y="16" width="8" height="8" rx="1" fill="#071328"/>
+  </g>
+  <path d="M210 50v104" stroke="#d8e6f3" stroke-width="2"/>
+  <g fill="#071328">
+    <path d="M230 118V56h13l27 39V56h14v62h-13l-27-39v39z"/>
+    <path d="M297 56h42v12h-28v13h25v12h-25v13h29v12h-43z"/>
+    <path d="m348 56 19 30-20 32h16l12-20 12 20h17l-20-32 19-30h-16l-12 19-11-19z"/>
+    <path d="M412 56h14v36c0 10 5 15 13 15s13-5 13-15V56h14v36c0 18-10 27-27 27s-27-9-27-27z"/>
+    <path d="M478 111l7-10c5 4 11 6 18 6 6 0 9-2 9-6 0-3-3-5-12-7-13-3-20-7-20-19 0-12 9-20 23-20 8 0 15 2 21 7l-7 10c-5-3-10-5-15-5-5 0-8 2-8 6s3 5 13 8c13 3 19 8 19 19 0 13-10 19-24 19-9 0-17-3-24-8z"/>
+  </g>
+  <path d="M565 56h-13l-24 36v13h29v13h14v-13h8V93h-8V56h-6Zm-8 18v19h-13l13-19Z" fill="url(#wordmark-blue)" fill-rule="evenodd" transform="translate(6)"/>
+  <g fill="#071328">
+    <path d="M230 137h5v19h14v5h-19z"/>
+    <path d="m273 137-11 24h6l2-5h12l2 5h6l-11-24h-6Zm3 6 4 8h-8l4-8Z" fill-rule="evenodd"/>
+    <path d="M306 137h12c5 0 8 2 8 6 0 3-1 4-4 5 3 1 5 3 5 6 0 5-4 7-9 7h-12v-24Zm5 4v5h6c2 0 4-1 4-3 0-1-2-2-4-2h-6Zm0 10v5h7c3 0 4-1 4-3 0-1-1-2-4-2h-7Z" fill-rule="evenodd"/>
+  </g>
+  <path d="M350 149h235" stroke="url(#rule)" stroke-width="2"/>
+</svg>

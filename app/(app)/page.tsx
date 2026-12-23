@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { ShoppingCart, Factory, Truck, Wallet } from 'lucide-react';
 import Drop, { Wave } from '@/components/Drop';
 
-const periods = { Daily: 30, Weekly: 84, Monthly: 365, Yearly: 1825 } as const;
+const periods = { Daily: 1, Monthly: 31, Yearly: 366 } as const;
 type Period = keyof typeof periods;
 const bucket = (d: string, p: Period) => {
   if (p === 'Daily') return d;

@@ -2,6 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { db } from '@/lib/supabase';
+import Brand, { NexusBrand } from './Brand';
 
 type Session = { userId: string; profile: any; company: any; can: (p: string) => boolean; reload: () => Promise<void> };
 const Context = createContext<Session | null>(null);
@@ -32,6 +33,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [load, router]);
 
   if (error) return <div className="p-8"><p className="mb-4 text-red-700">{error}</p><button className="btn" onClick={() => db.auth.signOut()}>Sign out</button></div>;
-  if (!state) return <p className="p-8 text-slate-500">Loading…</p>;
+  if (!state) return <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-sky-50">
+    <Brand />
+    <p className="text-sm text-slate-500">Opening your workspace…</p>
+    <NexusBrand />
+  </div>;
   return <Context.Provider value={{ ...state, can: p => !p || state.perms.has(p), reload: load }}>{children}</Context.Provider>;
 }

@@ -133,7 +133,7 @@ begin
     ('Sales Attendant', array['sales.view','sales.create','sales.receive_payment','inventory.view','customers.manage']),
     ('Storekeeper', array['inventory.view','inventory.adjust','production.view','purchasing.view','purchasing.receive','expenses.create']),
     ('Driver', array['expenses.create']),
-    ('Delivery Manager', array['inventory.view','sales.view','sales.create','expenses.create','delivery.view','delivery.manage','fleet.manage'])) v(name, perms)
+    ('Delivery Manager', array['inventory.view','sales.view','sales.create','sales.receive_payment','expenses.create','delivery.view','delivery.manage','fleet.manage'])) v(name, perms)
   loop
     insert into public.roles (company_id, name) values (c, r.name) returning id into rid;
     insert into public.role_permissions select c, rid, unnest(r.perms);
